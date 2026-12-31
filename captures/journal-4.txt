@@ -1,0 +1,16 @@
+Chrome Chrome/159.0.8154.58
+== tablette 1024x768
+prêt en 763 ms : !!window.atelier&&!!window.or&&!!document.querySelector('.chap')
+js 1
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+prêt en 1784 ms : (()=>{const r=atelier.saute(.1);return r[1]===0&&r[2]===0})()
+js ["voitures",0,0,1,1,2,1]
+image tablette-voitures
+js 1
+prêt en 21 ms : (()=>{const r=atelier.saute(.1);return r[1]===0&&r[2]===0})()
+js ["effets",0,0,1,1,9,686]
+image tablette-effets
+js 1
+prêt en 1881 ms : (()=>{const r=atelier.saute(.1);return r[1]===0&&r[2]===0})()
+js ["haut",0,0,1,0,5,12]
+image tablette-packs
