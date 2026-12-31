@@ -1,0 +1,15 @@
+Chrome Chrome/159.0.8154.112
+== a 1880x950
+prêt en 2447 ms : !!window.atelier&&!!document.querySelector('.arr')
+js 1
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+prêt en 4968 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+js 1
+js [1,0]
+image a-feu
+js 1
+prêt en 6 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+js [1,0]
+image a-flammes
