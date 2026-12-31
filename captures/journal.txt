@@ -1,0 +1,32 @@
+Chrome Chrome/159.0.8154.112
+== pc 1440x900
+prêt en 1545 ms : !!window.atelier&&!!document.querySelector('.arr')
+js 1
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+prêt en 2456 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [3,0]
+image pc-packs
+js 1
+prêt en 433 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image pc-cortege
+js 1
+prêt en 11 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image pc-voitures
+js 1
+prêt en 19 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image pc-effets
+js 1
+prêt en 303 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image pc-secu
+js 1
+prêt en 326 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image pc-films
+js 1
+prêt en 407 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image pc-date
