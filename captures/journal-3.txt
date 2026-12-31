@@ -1,0 +1,8 @@
+Chrome Chrome/159.0.8154.58
+== resa 1440x900
+prêt en 6414 ms : !!document.querySelector('[data-coule]')
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+js 
+js [16609,[],["QUEL SOIR ?"]]
+js ["Z | Votre nuit |  | Date à choisir |  | Pack Signature | 10 000 DH | Total | 10 000 DH",["30","31","Vérifier ma date"]]
+image resa-date
