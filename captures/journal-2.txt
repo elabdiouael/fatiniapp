@@ -1,8 +1,0 @@
-Chrome Chrome/159.0.8154.112
-== nav 1440x900
-prêt en 6173 ms : !!document.querySelector('[data-coule]')
-WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
-js [13810,["films"],["ENCORE"]]
-image nav-films
-js [5368,["cortege"],["ILS ARRIVENT"]]
-image nav-cortege
