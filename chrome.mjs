@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { extname, join } from 'node:path';
-const plan = JSON.parse(await readFile('plan.json', 'utf8')), T = { '.html': 'text/html', '.js': 'text/javascript', '.webp': 'image/webp', '.glb': 'model/gltf-binary', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const part = +(process.env.PART ?? 0), plan = JSON.parse(await readFile('plan.json', 'utf8')).filter((s, i) => (s.part ?? i) === part), T = { '.html': 'text/html', '.js': 'text/javascript', '.webp': 'image/webp', '.glb': 'model/gltf-binary', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 createServer(async (q, r) => { const p = decodeURIComponent(q.url.split('?')[0]); try { const d = await readFile(join('dist', p === '/' ? 'index.html' : p)); r.writeHead(200, { 'content-type': T[extname(p)] ?? (p === '/' ? 'text/html' : 'application/octet-stream') }); r.end(d); } catch { r.writeHead(404); r.end(); } }).listen(8123);
 await mkdir('captures', { recursive: true });
 const ch = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--remote-debugging-port=9333', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--hide-scrollbars', '--mute-audio', '--user-data-dir=/tmp/profil', 'about:blank'], { stdio: 'ignore' });
@@ -39,4 +39,4 @@ for (const s of plan) {
   }
   ferme();
 }
-await writeFile('captures/journal.txt', journal.join('\n')); ch.kill(); process.exit(0);
+await writeFile(`captures/journal-${part}.txt`, journal.join('\n')); ch.kill(); process.exit(0);
