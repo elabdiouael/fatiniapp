@@ -1,9 +1,0 @@
-Chrome Chrome/159.0.8154.58
-== v2 1440x900
-JOURNAL Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:8123/favicon.ico
-WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
-image v2-repos
-image v2-voitures
-image v2-securite
-js 1
-image v2-defile
