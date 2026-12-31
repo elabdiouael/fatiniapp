@@ -1,0 +1,8 @@
+Chrome Chrome/159.0.8154.58
+== lent 1440x900
+prêt en 4939 ms : !!document.querySelector('[data-coule]')
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+js ["3d",1440]
+image lent-haut
+js 1
+image lent-packs
