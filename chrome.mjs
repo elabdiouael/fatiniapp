@@ -23,6 +23,7 @@ for (const s of plan) {
   const { dit, ferme } = await onglet(), js = (e) => dit('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true }).then((r) => r.exceptionDetails ? `!! ${r.exceptionDetails.exception?.description}` : r.result.value);
   log(`== ${s.nom} ${s.l}x${s.h}`);
   await dit('Emulation.setDeviceMetricsOverride', { width: s.l, height: s.h, deviceScaleFactor: s.dpr ?? 1, mobile: !!s.mobile }); if (s.mobile) await dit('Emulation.setTouchEmulationEnabled', { enabled: true });
+  if (s.avant) await dit('Page.addScriptToEvaluateOnNewDocument', { source: s.avant });
   await dit('Page.navigate', { url: `http://127.0.0.1:8123/${s.url ?? ''}` });
   for (const g of s.gestes) {
     try {
