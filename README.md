@@ -4,12 +4,15 @@ React 19, Vite, TypeScript, Three.js r188, Zustand. `npm install`, puis `npm run
 
 - `src/donnees.ts` : packs, pièces, prix, textes des pièces. Ce qui porte `exemple: true` est inventé : corriger, puis passer à `false` pour enlever l'étoile.
 - `src/magasin.ts` : sélection gardée dans le navigateur, total, phase de la lune.
-- `src/ui` : `App.tsx` (rubriques), `Barre.tsx` et `voile.ts` (barre du haut : un fil d'or calculé comme une vraie corde, des niches, le rideau du menu, la moto qui marque l'avancée), `Phrase.tsx` (la phrase qui se lit au défilement), `Reservation.tsx` (billet, calendrier, demande), `pieces.tsx` (titres et leurs mouvements, boutons, prix, compteur, icônes).
-- `src/scene/moteur.ts` : une seule toile pour toute la page ; chaque `<Scene>` reçoit `vu` (entrée), le temps (repos) et `hov`, `x`, `y` (survol). Sur téléphone, la scène au centre de l'écran compte comme survolée. La finesse baisse seule si l'appareil peine.
-- `src/scene/modeles.ts` : lecture des objets faits dans Blender (`public/m/*.glb`), matières par lettre, peloton de motos. Si un modèle manque, la page marche sans lui et le titre revient en texte.
-- `src/scene/*` : fond, hero (allée, palais, huit motos, lettres d'or), portes (motos ou voiture derrière), cortege (dix motos), autos (plateau tournant, petits objets de la phrase), effets (hublot, orgue, étincelles, fumée), garde et cordon, film et drone, surprises (canon, robot, bulles), final (billet, lune, emblème).
-- `blender/` : scripts Python (module `bpy` 5.3.1) qui fabriquent tout : `moto.py`, `palais.py`, `objets.py`, `sprites.py`, outils communs dans `forge.py`, `kit.py`, `formes.py`. La moto est un dessin original, sans marque.
-- `essais/` : rendu de la page sans navigateur (jsdom, WeasyPrint, headless-gl) : `node page.mjs largeur hauteur préfixe y0,y1`.
+- `src/ui` : `App.tsx` (rubriques), `Hero.tsx`, `Entete.tsx`, `bab.ts` et `entete.css` (barre du haut : ouverte en haut de page, elle se referme au défilement en plaque avec un arc central ; `bab.ts` dessine la forme et place les mots, `t` de 0 à 1), `Reservation.tsx` (billet, lune, calendrier, demande), `pieces.tsx` (cadre `Scene`, titres, prix, compteur, fiches), `fond.ts` (fond interactif : zellige gravé que la lumière du curseur révèle ; sur téléphone, une lampe se promène seule).
+- `src/luxe.css` : couleurs, boutons `.btn`, hero ; `src/page.css` : le reste de la page.
+- `src/scene/arrivee.ts` : le hero, avec sa propre toile. Phantom sur un plateau tournant, enfilade d'arcs (`arcade.ts`, géométrie et lumière calculées), sol poli qui renvoie la vraie image de la scène, tirage photo (`image.ts` : halo, courbe de film, grain). La caméra suit le curseur, puis passe sous le premier arc au défilement. Attention : dans ce modèle de Phantom, la matière `z_avant` est le capot, et `z_lentille` les phares.
+- `src/scene/atelier.ts` : un seul moteur pour toutes les autres scènes. Il dessine celles qui sont à l'écran (reflet du sol, halo, tirage) et copie l'image dans la toile de chaque `<Scene>`. Chaque scène reçoit `vu` (entrée), le temps (repos), `hov`, `x`, `y` (survol). La finesse baisse seule si l'appareil peine.
+- `src/scene/rubriques.ts` : les scènes (alcôves des trois packs, cortège, plateau des voitures, effets, accueil VIP, drone, lune) ; `src/scene/feu.ts` : flammes, étincelles, feu d'artifice, fumée.
+- `src/scene/modeles.ts` : lecture des objets de `public/m/*.glb`, matières par lettre. Si la 3D manque, la page marche avec les images de `public/i`.
+- `blender/` : scripts Python (module `bpy` 5.3.1) qui fabriquent nos objets : `moto.py`, `palais.py`, `objets.py`, `sprites.py`, outils communs dans `forge.py`, `kit.py`, `formes.py`. Le site n'utilise plus que la moto, le drone et les poteaux. La moto est un dessin original, sans marque.
+- `essais/sansimage.mjs` : retire les images d'un modèle de voiture.
+- `?essai` dans l'adresse arrête la boucle et donne `arrivee.saute(s)`, `atelier.saute(s)` et `bab.etat()`, pour avancer les scènes à la main.
 - `outils/images.py` : images tirées de l'affiche et des publications Instagram, agrandies (Real-ESRGAN) et détourées (IS-Net). `outils/v1` garde les images de la première version, plus utilisées.
 
 Maquette : aucune demande n'est envoyée, aucune disponibilité n'est vérifiée. Voitures : modèles CC BY 4.0, auteurs dans `CREDITS`, à garder affichés.

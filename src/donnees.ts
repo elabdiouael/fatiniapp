@@ -10,7 +10,7 @@ export const PACKS: Pack[] = [
   { id: 'sultan', nom: 'Sultan', prix: 24000, contient: ['Cortège de 10 motos', 'Une voiture de luxe', 'Feu d’artifice et show de flammes', 'Quatre agents de sécurité', 'Film complet avec drone'], exemple: true },
 ];
 
-export type Famille = 'motos' | 'voitures' | 'effets' | 'securite' | 'film' | 'surprises';
+export type Famille = 'motos' | 'voitures' | 'effets' | 'securite' | 'film';
 export interface Article { id: string; famille: Famille; nom: string; prix: number; unite?: string; max?: number; detail: string; auto?: string; exemple?: boolean }
 export const ARTICLES: Article[] = [
   { id: 'moto', famille: 'motos', nom: 'Moto d’escorte', prix: 600, unite: 'moto', max: 10, detail: 'Pilote en costume et casque noirs, phares allumés du départ à l’arrivée.', exemple: true },
@@ -26,9 +26,6 @@ export const ARTICLES: Article[] = [
   { id: 'cordon', famille: 'securite', nom: 'Accueil VIP', prix: 1200, detail: 'Tapis, cordon et hôte qui place vos invités.', exemple: true },
   { id: 'film', famille: 'film', nom: 'Film complet', prix: 3500, detail: 'Des préparatifs au départ, monté et remis aux mariés.', exemple: true },
   { id: 'drone', famille: 'film', nom: 'Images au drone', prix: 1500, detail: 'Le cortège et la salle vus d’en haut.', exemple: true },
-  { id: 'confettis', famille: 'surprises', nom: 'Canon à confettis', prix: 800, detail: 'Il part sur la première danse.', exemple: true },
-  { id: 'robot', famille: 'surprises', nom: 'Robot LED', prix: 1800, detail: 'Il danse avec vos invités.', exemple: true },
-  { id: 'bulles', famille: 'surprises', nom: 'Bulles géantes', prix: 600, detail: 'Pour l’entrée des enfants et les photos.', exemple: true },
 ];
 export const de = (f: Famille) => ARTICLES.filter((a) => a.famille === f);
 export const un = (id: string) => ARTICLES.find((a) => a.id === id)!;
