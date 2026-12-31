@@ -1,8 +1,0 @@
-Chrome Chrome/159.0.8154.112
-== n 1440x900
-js 1
-WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
-image n-actif
-image n-vise
-image n-retour
-image n-tab
