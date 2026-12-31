@@ -1,0 +1,20 @@
+Chrome Chrome/159.0.8154.58
+== tel 390x844
+prêt en 998 ms : !!window.atelier&&!!window.or&&!!document.querySelector('.chap')
+js 1
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+prêt en 1260 ms : (()=>{const r=atelier.saute(.1);return r[1]===0&&r[2]===0})()
+js ["cortege",0,0,1,1,7,1554]
+image tel-cortege
+js 1
+prêt en 100 ms : (()=>{const r=atelier.saute(.1);return r[1]===0&&r[2]===0})()
+js ["voitures",0,0,1,1,4,2]
+image tel-voitures
+js 1
+prêt en 833 ms : (()=>{const r=atelier.saute(.1);return r[1]===0&&r[2]===0})()
+js ["securite",0,0,1,1,41,2]
+image tel-securite
+js 1
+prêt en 627 ms : (()=>{const r=atelier.saute(.1);return r[1]===0&&r[2]===0})()
+js ["",0,0,1,0,2,1]
+image tel-date
