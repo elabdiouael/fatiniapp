@@ -1,0 +1,12 @@
+Chrome Chrome/159.0.8154.58
+== e 1440x900
+prêt en 906 ms : !!window.atelier&&!!window.or&&!!document.querySelector('.chap')
+js 1
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+prêt en 2716 ms : (()=>{const r=atelier.saute(.1);return r[1]===0&&r[2]===0})()
+js ["voitures",0,0,1,1,2,1]
+image e-voitures
+js 1
+prêt en 1310 ms : (()=>{const r=atelier.saute(.1);return r[1]===0&&r[2]===0})()
+js ["securite",0,0,1,1,14,1]
+image e-securite
