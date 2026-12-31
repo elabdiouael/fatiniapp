@@ -1,0 +1,8 @@
+Chrome Chrome/159.0.8154.112
+== e 1440x900
+prêt en 1545 ms : !!window.atelier&&!!document.querySelector('.arr')
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+js 1
+js 0
+js ["3 500 DH","Ma date, 1 choix"]
+js ["#cortege545","#voitures545","#effets162","#securite545","#films545"]
