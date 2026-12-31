@@ -1,0 +1,6 @@
+Chrome Chrome/159.0.8154.58
+== vrai 1280x720
+js 1
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+js [0,"000000010"]
+image vrai-films
