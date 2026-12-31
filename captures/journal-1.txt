@@ -1,0 +1,20 @@
+Chrome Chrome/159.0.8154.112
+== b 1880x950
+prêt en 1701 ms : !!window.atelier&&!!window.or&&!!document.querySelector('.chap')
+js 1
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+prêt en 5498 ms : (()=>{const r=atelier.saute(.1);return r[1]===0&&r[2]===0})()
+js ["cortege",0,0,0.5,0,1,6680]
+image b-p1
+js 1
+prêt en 27 ms : (()=>{const r=atelier.saute(.1);return r[1]===0&&r[2]===0})()
+js ["cortege",0,0,0.92,0,1,95]
+image b-p2
+js 1
+prêt en 180 ms : (()=>{const r=atelier.saute(.1);return r[1]===0&&r[2]===0})()
+js ["voitures",0,0,1,0.17,1,2]
+image b-p3
+js 1
+prêt en 3 ms : (()=>{const r=atelier.saute(.1);return r[1]===0&&r[2]===0})()
+js ["voitures",0,0,1,0.67,1,2]
+image b-p4
