@@ -1,0 +1,88 @@
+Chrome Chrome/159.0.8154.58
+== pc 1440x900
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+prêt en 11797 ms : document.querySelector('.arr')?.dataset.pret==='1'
+js [285,247654,0]
+image pc-hero
+js 1
+prêt en 4206 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [3,0]
+js [3,0]
+image pc-packs
+js 1
+prêt en 8 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image pc-cortege
+js 1
+prêt en 11 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image pc-feu
+js 1
+prêt en 10 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+js [1,0]
+image pc-flammes
+js 1
+prêt en 10 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+js [1,0]
+image pc-range
+js 1
+prêt en 3 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+js [1,0]
+image pc-phantom
+js 1
+image pc-duo1
+js 1
+js 1
+js ["Touchez le jour de votre mariage dans le calendrier.","Écrivez votre nom.","Écrivez un numéro complet, par exemple 06 12 34 56 78."]
+js 1
+js 1
+js 1
+js 1
+js ["Votre demande est prête, mais elle n’est pas envoyée.Ce site est une maquette : il ne sait pas encore si le 20 janvier est libre. ","Z | Votre nuit |  | mercredi 20 janvier 2027 |  | Pack Signature | 10 000 DH | Accueil VIP | 1 200 DH* | Total indicatif* | 11 200 DH","Ma date, 2 choix"]
+js 1
+prêt en 133 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image pc-date
+== tel 390x844
+prêt en 681 ms : !!window.atelier&&!!document.querySelector('.arr')
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+js 1
+prêt en 302 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image tel-form
+js 1
+prêt en 1125 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [2,0]
+image tel-nour
+js [390,390]
+js [false,false]
+== sans 1280x720
+ERROR THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+WARNING Hero en image fixe Error: THREE.WebGLRenderer: Error creating WebGL context.
+    at new hy (http://127.0.0.1:8123/:4394:23608)
+    at new x6 (http://127.0.0.1:8123/:4455:655)
+    at http://127.0.0.1:8123/:4455:39150
+    at i1 (http://127.0.0.1:8123/:24:93929)
+    at wv (http://127.0.0.1:8123/:24:117141)
+    at Cv (http://127.0.0.1:8123/:24:116914)
+    at wv (http://127.0.0.1:8123/:24:118334)
+    at Cv (http://127.0.0.1:8123/:24:116914)
+    at wv (http://127.0.0.1:8123/:24:118334)
+    at Cv (http://127.0.0.1:8123/:24:116914)
+ERROR THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+WARNING Rubriques en images fixes Error: THREE.WebGLRenderer: Error creating WebGL context.
+    at new hy (http://127.0.0.1:8123/:4394:23608)
+    at new w6 (http://127.0.0.1:8123/:4455:7992)
+    at http://127.0.0.1:8123/:4456:10625
+    at i1 (http://127.0.0.1:8123/:24:93929)
+    at wv (http://127.0.0.1:8123/:24:117141)
+    at Cv (http://127.0.0.1:8123/:24:116914)
+    at wv (http://127.0.0.1:8123/:24:117187)
+    at C4 (http://127.0.0.1:8123/:24:135494)
+    at http://127.0.0.1:8123/:24:130310
+    at MessagePort.D (http://127.0.0.1:8123/:17:2662)
+js 1
+image sans-packs
