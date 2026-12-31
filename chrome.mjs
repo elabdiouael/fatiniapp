@@ -33,7 +33,7 @@ for (const s of plan) {
       if (g.clique) { const p = await js(`(()=>{const e=document.querySelectorAll(${JSON.stringify(g.clique)})[${g.i ?? 0}];if(!e)return null;const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()`); if (!p) log('absent', g.clique); else for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await dit('Input.dispatchMouseEvent', { type, x: p[0], y: p[1], button: type === 'mouseMoved' ? 'none' : 'left', clickCount: type === 'mouseMoved' ? 0 : 1 }); }
       if (g.touche) for (const type of ['keyDown', 'keyUp']) await dit('Input.dispatchKeyEvent', { type, key: g.touche, code: g.touche, windowsVirtualKeyCode: { Escape: 27, Tab: 9, Enter: 13 }[g.touche] });
       if (g.js) log('js', JSON.stringify(await js(g.js)));
-      if (g.image) { const c = g.zone ? { x: g.zone[0], y: g.zone[1], width: g.zone[2], height: g.zone[3], scale: g.zone[4] ?? 1 } : undefined; const r = await dit('Page.captureScreenshot', { format: 'jpeg', quality: g.q ?? 88, ...(c ? { clip: c } : {}) }); await writeFile(`captures/${s.nom}-${g.image}.jpg`, Buffer.from(r.data, 'base64')); log('image', `${s.nom}-${g.image}`); }
+      if (g.image) { const c = g.zone ? { x: g.zone[0], y: g.zone[1] + (await js('scrollY')), width: g.zone[2], height: g.zone[3], scale: g.zone[4] ?? 1 } : undefined; const r = await dit('Page.captureScreenshot', { format: 'jpeg', quality: g.q ?? 88, ...(c ? { clip: c } : {}) }); await writeFile(`captures/${s.nom}-${g.image}.jpg`, Buffer.from(r.data, 'base64')); log('image', `${s.nom}-${g.image}`); }
     } catch (e) { log('ECHEC', JSON.stringify(g).slice(0, 120), e.message); }
   }
   ferme();
