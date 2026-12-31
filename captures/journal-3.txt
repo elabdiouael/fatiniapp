@@ -1,0 +1,14 @@
+Chrome Chrome/159.0.8154.112
+== d 1440x900
+prêt en 13012 ms : !!window.atelier&&!!document.querySelector('.arr')
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+js 1
+prêt en 2857 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+js [1,0]
+image d-voitures
+js 1
+prêt en 11 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+js [1,0]
+image d-cortege
