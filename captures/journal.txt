@@ -1,0 +1,76 @@
+Chrome Chrome/159.0.8154.58
+== pc 1440x900
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+prêt en 9343 ms : document.querySelector('.arr')?.dataset.pret==='1'
+js [285,247654,0]
+image pc-hero
+js 1
+prêt en 1688 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [3,0]
+image pc-packs
+js 1
+prêt en 439 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image pc-feu
+js 1
+prêt en 8 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+js [1,0]
+image pc-flammes
+js 1
+prêt en 7 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+js [1,0]
+image pc-etinc
+js 1
+prêt en 11 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+js [1,0]
+image pc-range
+js 1
+prêt en 4 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+js [1,0]
+image pc-sl
+js 1
+image pc-duo1
+js 1
+image pc-duo2
+== tel 390x844
+prêt en 4383 ms : !!window.atelier&&!!document.querySelector('.arr')
+js 1
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+prêt en 1011 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image tel-packs
+js 1
+prêt en 774 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [2,0]
+image tel-cortege
+js 1
+prêt en 7 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image tel-voitures
+js 1
+prêt en 6 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image tel-effets
+js 1
+image tel-cartes
+js 1
+prêt en 86 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image tel-secu
+js 1
+image tel-duo
+js 1
+prêt en 112 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image tel-films
+js 1
+image tel-date
+js 1
+image tel-form
+js 1
+image tel-pied
+js [410,410,[]]
