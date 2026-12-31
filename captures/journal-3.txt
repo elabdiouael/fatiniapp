@@ -1,0 +1,12 @@
+Chrome Chrome/159.0.8154.58
+== tel 390x844
+prêt en 628 ms : !!window.atelier&&!!window.or&&!!document.querySelector('.chap')
+js 1
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+prêt en 3135 ms : (()=>{const r=atelier.saute(.1);return r[1]===0&&r[2]===0})()
+js ["effets",0,0,1,1,8,2716]
+image tel-effets
+js 1
+prêt en 3 ms : (()=>{const r=atelier.saute(.1);return r[1]===0&&r[2]===0})()
+js ["",0,0,1,0,1,0]
+image tel-pied
