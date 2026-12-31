@@ -28,7 +28,7 @@ export function Reservation() {
   };
   const champ = (id: 'nom' | 'tel' | 'ville', lab: string, o: React.InputHTMLAttributes<HTMLInputElement>) => <label className="champ" data-a htmlFor={`z-${id}`}><span>{lab}</span><input id={`z-${id}`} value={e[id]} aria-invalid={!!err[id]} aria-describedby={err[id] ? `z-${id}-e` : undefined} onChange={(v) => { e.regle({ [id]: v.target.value }); setOk(0); if (err[id]) setErr({ ...err, [id]: '' }); }} {...o} />{err[id] && <em id={`z-${id}-e`}>{err[id]}</em>}</label>;
   return <section id="date" className="date">
-    <div className="intro centre" data-txt><Titre jeu="fil" l1="Votre soir," l2="sous cette lune" /></div>
+    <div className="intro centre" data-txt><Titre jeu="lune" l1="Choisissez" l2="votre lune" /></div>
     <Billet tampon={ok} />
     <form ref={f} noValidate onSubmit={(v) => v.preventDefault()}>
       <Scene fab={lune} regle={{ phase: p }} className="lune" label={`${nomPhase(p)}, éclairée à ${eclairee(p)} %`} />

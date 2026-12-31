@@ -19,7 +19,7 @@ void main(){ vec2 q; vG=g;
   if(uA<0.){ float k=clamp(1.+uA/uM-a.w*.16-g*.05,0.,1.); k=1.-(1.-k)*(1.-k); q=mix(uP,uO,k)+vec2(sin(k*26.+g*40.)*2.*(1.-k),0.); vB=(1.-a.w)*step(g,.09)*.3; }
   else { float t=uA*(1.-a.w*(.5+.34*g)),e=1.-exp(-2.1*t); vec3 p=a.xyz*e; p.y-=uG*t*t; q=uO+p.xy*uR*(1.+.22*p.z);
     float vie=1.-smoothstep(1.1,2.5+.5*g,uA); vB=pow(1.-a.w,1.5)*vie*(.12+.88*smoothstep(.02,.3,uA))*(.75+.25*sin(uA*31.*(1.+g)+g*50.)*smoothstep(.9,1.6,uA)); }
-  vQ=q; gl_Position=projectionMatrix*viewMatrix*vec4(q,0.,1.); gl_PointSize=uD*uZ*(1.5+1.7*(1.-a.w))*(uA<0.?1.3:1.); if(vB<.004) gl_Position=vec4(9.); }`;
+  vQ=q; gl_Position=projectionMatrix*modelViewMatrix*vec4(q,0.,1.); gl_PointSize=uD*uZ*(1.5+1.7*(1.-a.w))*(uA<0.?1.3:1.); if(vB<.004) gl_Position=vec4(9.); }`;
 const FRAG = /* glsl */ `uniform vec3 uC,uE; uniform vec4 uK; varying float vB,vG; varying vec2 vQ; uniform float uA;
 void main(){ float d=length(gl_PointCoord*2.-1.); if(uK.z>0.&&length(vQ-uK.xy)>uK.z) discard; vec3 c=mix(uC,uE,smoothstep(.5,1.7,uA)*step(.5,vG)); c=mix(c,vec3(1.,.97,.88),vB*.28); gl_FragColor=vec4(c*vB*pow(max(1.-d,0.),1.2)*uK.w*1.35,1.); }`;
 

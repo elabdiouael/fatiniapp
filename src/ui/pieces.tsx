@@ -12,15 +12,18 @@ export function Scene({ fab, className = '', regle, label, parent, children }: {
   return <div ref={el} className={`scene ${className}`} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>{children}</div>;
 }
 
-export type Jeu = 'phares' | 'battant' | 'chute' | 'fumee' | 'fil' | 'tampon' | 'rideau' | 'pop';
-/** Un titre dont chaque lettre vit : elle arrive, elle bouge au repos, elle réagit au curseur. Deuxième ligne en italique d'or, comme dans les publications de la marque. */
+export type Jeu = 'phares' | 'battant' | 'moities' | 'moteur' | 'portiere' | 'feu' | 'danse' | 'point' | 'surgit' | 'lune';
+/**
+ * Un titre dont les lettres jouent ce que dit la phrase : la porte s'ouvre lettre par lettre, le moteur les fait vibrer, le feu les ronge, la danse les emporte.
+ * Chacun a trois états : il arrive, il vit, il répond au curseur (--p : proximité, --s : côté du curseur). Deuxième ligne en italique d'or, comme dans les publications de la marque.
+ */
 export function Titre({ l1, l2, jeu, as: B = 'h2', className = '' }: { l1: string; l2?: string; jeu: Jeu; as?: 'h1' | 'h2' | 'h3'; className?: string }) {
   const el = useRef<HTMLHeadingElement>(null), pos = useRef<{ e: HTMLElement; x: number; y: number }[]>([]), n = l1.length + (l2?.length ?? 0);
   const mesure = () => { pos.current = [...el.current!.querySelectorAll<HTMLElement>('.l')].map((e) => { const r = e.getBoundingClientRect(); return { e, x: r.left + r.width / 2, y: r.top + r.height / 2 }; }); };
-  let i = 0; const ligne = (t: string, c: string) => <span className={c} aria-hidden>{t.split(' ').map((m, k) => <span className="m" key={k}>{[...m].map((x, j) => { const q = i++; return <span className="l" key={j} style={v({ '--i': q, '--c': Math.abs(q - n / 2).toFixed(1) })}>{x}</span>; })}</span>)}</span>;
+  let i = 0; const ligne = (t: string, c: string) => <span className={c} aria-hidden>{t.split(' ').map((m, k) => <span className="m" key={k}>{[...m].map((x, j) => { const q = i++; return <span className="l" key={j} data-l={x} style={v({ '--i': q, '--c': Math.abs(q - n / 2).toFixed(1), '--h': ((q * 7919) % 97) / 97, '--k': ((q * 104729) % 89) / 89 })}>{x}</span>; })}</span>)}</span>;
   return <B ref={el} data-a data-txt className={`titre t-${jeu} ${className}`} aria-label={l2 ? `${l1} ${l2}` : l1} onPointerEnter={mesure}
-    onPointerMove={(e) => { if (!pos.current.length) mesure(); for (const p of pos.current) { const d = Math.hypot(p.x - e.clientX, (p.y - e.clientY) * 0.8); p.e.style.setProperty('--p', Math.max(0, 1 - d / 150).toFixed(3)); } }}
-    onPointerLeave={() => { for (const p of pos.current) p.e.style.removeProperty('--p'); pos.current = []; }}>{ligne(l1, 'l1')}{l2 && ligne(l2, 'l2')}</B>;
+    onPointerMove={(e) => { if (!pos.current.length) mesure(); for (const p of pos.current) { const d = Math.hypot(p.x - e.clientX, (p.y - e.clientY) * 0.8); p.e.style.setProperty('--p', Math.max(0, 1 - d / 170).toFixed(3)); p.e.style.setProperty('--s', Math.max(-1, Math.min(1, (e.clientX - p.x) / 220)).toFixed(3)); } }}
+    onPointerLeave={() => { for (const p of pos.current) { p.e.style.removeProperty('--p'); p.e.style.removeProperty('--s'); } pos.current = []; }}>{ligne(l1, 'l1')}{l2 && ligne(l2, 'l2')}</B>;
 }
 
 const suit = (e: React.PointerEvent<HTMLElement>) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--x', `${e.clientX - r.left}px`); e.currentTarget.style.setProperty('--y', `${e.clientY - r.top}px`); };

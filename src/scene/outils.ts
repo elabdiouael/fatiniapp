@@ -55,7 +55,7 @@ export const commun = (m: THREE.ShaderMaterial, e: Etat) => { const u = m.unifor
 /** Ce que chaque scène reçoit à chaque image. x et y vont de -1 à 1, y vers le haut ; vu et hov de 0 à 1. */
 export interface Etat { t: number; dt: number; age: number; vu: number; hov: number; x: number; y: number; vx: number; vy: number; l: number; h: number; ratio: number }
 /** `attend` : les images sans lesquelles la scène ne commence pas son entrée. */
-export interface Vue { scene: THREE.Scene; cam: THREE.Camera; attend?: THREE.Texture[]; maj(e: Etat): void; clic?(e: Etat): void; regle?(o: Record<string, unknown>): void }
+export interface Vue { scene: THREE.Scene; cam: THREE.Camera; attend?: { image: unknown }[]; monte?(): void; maj(e: Etat): void; clic?(e: Etat): void; regle?(o: Record<string, unknown>): void }
 
 const chargeur = new THREE.TextureLoader(), cache = new Map<string, THREE.Texture>();
 /** Pour les essais sans navigateur, `source.lit` peut être remplacé. */

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { Moteur } from './moteur';
-import { C, commun, depasse, halo, matiere, or3, quad, rebond, serre, sortie, studio, versDt, type Etat, type Vue } from './outils';
+import { creux, gemmes, habits, modele, objet } from './modeles';
+import { commun, depasse, halo, matiere, or3, quad, rebond, serre, sortie, studio, versDt, type Etat, type Vue } from './outils';
 
 /** Le billet : une feuille d'or guillochée dont les couleurs glissent avec le curseur, comme un hologramme. */
 export const billet = (_: Moteur): Vue => {
@@ -24,14 +25,11 @@ export const lune = (_: Moteur): Vue => {
 
 /** Le Z et sa couronne, fondus en or. La couronne tombe sur la lettre, puis se redresse. */
 export const embleme = (mo: Moteur): Vue => {
-  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 1, 0.1, 30), g = new THREE.Group(), or = or3({ color: '#ffd68a', roughness: 0.2, emissive: '#8a5a18', emissiveIntensity: 0.34 }); scene.environment = studio(mo.r); scene.environmentIntensity = 1.45; scene.add(g); const l = new THREE.DirectionalLight('#ffe9c4', 2.2); l.position.set(-2, 3, 5); scene.add(l);
-  const s = new THREE.Shape(); s.moveTo(-0.72, 1); s.lineTo(0.78, 1); s.lineTo(0.78, 0.93); s.lineTo(-0.3, -0.84); s.bezierCurveTo(0.1, -0.98, 0.42, -0.86, 0.62, -0.62); s.lineTo(0.74, -0.34); s.lineTo(0.82, -0.36); s.lineTo(0.76, -1); s.lineTo(-0.84, -1); s.lineTo(-0.84, -0.93); s.lineTo(0.27, 0.9); s.lineTo(-0.1, 0.9); s.bezierCurveTo(-0.38, 0.88, -0.55, 0.72, -0.66, 0.44); s.lineTo(-0.74, 0.46); s.closePath();
-  const ex = { depth: 0.2, bevelEnabled: true, bevelSize: 0.022, bevelThickness: 0.035, bevelSegments: 4, curveSegments: 20 }, z = new THREE.Mesh(new THREE.ExtrudeGeometry(s, ex), or); z.position.z = -0.1; g.add(z);
-  const k = new THREE.Shape(); k.moveTo(-0.4, 0); k.lineTo(0.4, 0); k.lineTo(0.56, 0.4); k.bezierCurveTo(0.44, 0.3, 0.32, 0.24, 0.26, 0.24); k.bezierCurveTo(0.16, 0.36, 0.06, 0.44, 0, 0.62); k.bezierCurveTo(-0.06, 0.44, -0.16, 0.36, -0.26, 0.24); k.bezierCurveTo(-0.32, 0.24, -0.44, 0.3, -0.56, 0.4); k.closePath();
-  const co = new THREE.Group(), c1 = new THREE.Mesh(new THREE.ExtrudeGeometry(k, { ...ex, depth: 0.12, bevelSize: 0.014 }), or); c1.position.z = -0.06; co.add(c1); [[0, 0.66, C.rose], [-0.57, 0.44, C.turquoise], [0.57, 0.44, C.turquoise]].forEach(([x, y, c]) => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.05, 24, 18), new THREE.MeshStandardMaterial({ color: c as string, metalness: 0.5, roughness: 0.08, emissive: new THREE.Color(c as string), emissiveIntensity: 0.35 })); b.position.set(x as number, y as number, 0); co.add(b); }); const ba = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.05, 0.16), or); ba.position.y = -0.05; co.add(ba); g.add(co);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 1, 0.1, 30), g = new THREE.Group(); scene.environment = studio(mo.r); scene.environmentIntensity = 1.45; scene.add(g); const l = new THREE.DirectionalLight('#ffe9c4', 2.2); l.position.set(-2, 3, 5); scene.add(l);
+  const m = modele('embleme'); let co = new THREE.Group();
   const h = halo('#ffd48a', 5, 0.16); h.position.z = -1; scene.add(h); let saut = 0, ry = 0, rx = 0;
-  return { scene, cam, clic() { saut = 1; }, maj(e: Etat) {
+  return { scene, cam, attend: [m], clic() { saut = 1; }, monte() { const o = objet(m, habits({ ...gemmes(), O: creux(or3({ color: '#ffd68a', roughness: 0.2, emissive: '#8a5a18', emissiveIntensity: 0.3 })) }), { couronne: [0, 1.25, 0] }); o.tout.scale.setScalar(1.7); o.tout.position.y = -0.95; g.add(o.tout); co = o.n.couronne ?? co; }, maj(e: Etat) {
     const loin = e.l / e.h < 0.8 ? 0.8 / (e.l / e.h) : 1; cam.position.set(0, 0.32, 7 * loin); cam.lookAt(0, 0.3, 0); ry = versDt(ry, e.hov > 0.2 ? e.x * 0.85 : Math.sin(e.t * 0.7) * 0.5, 4, e.dt); rx = versDt(rx, e.hov > 0.2 ? -e.y * 0.4 : Math.sin(e.t * 0.5) * 0.08, 4, e.dt); g.rotation.set(rx, ry + (1 - sortie(e.age / 2)) * -4.5, 0); g.scale.setScalar(Math.max(0.001, depasse(serre(e.age / 1.1)))); saut = versDt(saut, 0, 1.7, e.dt);
-    const chute = rebond(serre((e.age - 0.8) / 0.9)); co.position.set(0, 1.2 + (1 - chute) * 2.4 + Math.abs(Math.sin(saut * Math.PI * 2)) * saut * 0.9 + Math.sin(e.t * 1.8) * 0.018, 0); co.rotation.set(0, saut * 6.283, (1 - chute) * 0.7 + Math.sin(e.t * 1.3) * 0.03); h.material.uniforms.uF.value = 0.13 + 0.14 * e.hov;
+    const chute = rebond(serre((e.age - 0.8) / 0.9)); co.position.y = 1.25 + ((1 - chute) * 2.4 + Math.abs(Math.sin(saut * Math.PI * 2)) * saut * 0.9 + Math.sin(e.t * 1.8) * 0.018) / 1.7; co.rotation.set(Math.sin(e.t * 1.1) * 0.03, e.t * 0.5 + saut * 6.283, (1 - chute) * 0.7 + Math.sin(e.t * 1.3) * 0.03); h.material.uniforms.uF.value = 0.13 + 0.14 * e.hov;
   } };
 };

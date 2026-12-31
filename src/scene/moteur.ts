@@ -3,7 +3,7 @@ import { Fond } from './fond';
 import { serre, versDt, type Etat, type Vue } from './outils';
 
 export type Fabrique = (m: Moteur) => Vue;
-interface Place { el: HTMLElement; fab: Fabrique; vue?: Vue; pret?: boolean; e: Etat; dedans: boolean; cx: number; cy: number; gx: number; gy: number; graine: number; aFaire: Record<string, unknown>; vu: boolean }
+interface Place { el: HTMLElement; fab: Fabrique; vue?: Vue; pret?: boolean; mont?: boolean; e: Etat; dedans: boolean; cx: number; cy: number; gx: number; gy: number; graine: number; aFaire: Record<string, unknown>; vu: boolean }
 
 /** Une seule toile pour toute la page : le fond, puis chaque scène dans le cadre de son élément. */
 export class Moteur {
@@ -49,8 +49,9 @@ export class Moteur {
     r.setScissorTest(true); let neuve = false;
     for (const p of this.places) {
       const b = p.el.getBoundingClientRect(), hors = b.bottom < -marge || b.top > H + marge || b.width < 2;
-      if (!p.vue) { if (neuve || b.bottom < -H || b.top > H * 1.7 || b.width < 2) continue; neuve = true; p.vue = p.fab(this); p.vue.regle?.(p.aFaire); const fini = () => { p.pret = true; }; r.compileAsync(p.vue.scene, p.vue.cam).then(fini, fini); }
-      if (hors || !p.pret || p.vue.attend?.some((t) => !t.image)) continue;
+      if (!p.vue) { if (neuve || b.bottom < -H || b.top > H * 1.7 || b.width < 2) continue; neuve = true; p.vue = p.fab(this); p.vue.regle?.(p.aFaire); }
+      if (!p.mont && !p.vue.attend?.some((t) => !t.image)) { p.mont = true; p.vue.monte?.(); const fini = () => { p.pret = true; }; r.compileAsync(p.vue.scene, p.vue.cam).then(fini, fini); }
+      if (hors || !p.pret) continue;
       const e = p.e, milieu = (b.top + b.height / 2 - H / 2) / H; if (!p.vu && b.top < H * 0.82 && b.bottom > H * 0.15) p.vu = true;
       e.t = this.t; e.dt = dt; e.l = b.width; e.h = b.height; e.ratio = this.ratio; if (p.vu) e.age += dt; e.vu = serre(e.age / 1.7);
       const actif = p.dedans || (this.tactile && Math.abs(milieu) < 0.24 && e.age > 1.6), g = p.graine;

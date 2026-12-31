@@ -1,0 +1,5 @@
+// emb.mjs entree.glb sortie.glb : fusion, quantification et compression meshopt (sans texture)
+import { NodeIO, Logger } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { dedup, prune, weld, meshopt } from '@gltf-transform/functions'; import { MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer'; import fs from 'node:fs';
+await MeshoptEncoder.ready; await MeshoptDecoder.ready; const [,, a, b] = process.argv; const io = new NodeIO().setLogger(new Logger(Logger.Verbosity.ERROR)).registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
+const d = await io.read(a); d.setLogger(new Logger(Logger.Verbosity.ERROR));
+await d.transform(dedup({ keepUniqueNames: false }), prune({ keepAttributes: true }), weld(), meshopt({ encoder: MeshoptEncoder, level: 'high', quantizePosition: 13, quantizeNormal: 8 })); await io.write(b, d); console.log(b.split('/').pop(), (fs.statSync(b).size / 1024) | 0, 'Ko');

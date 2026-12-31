@@ -35,9 +35,6 @@ export const un = (id: string) => ARTICLES.find((a) => a.id === id)!;
 
 /** Couleurs de fumigène proposées : ce choix change la fumée à l'écran. */
 export const FUMEES = [{ nom: 'Rose', c: '#ff5f84' }, { nom: 'Turquoise', c: '#4fe0cc' }, { nom: 'Lilas', c: '#ac8dff' }, { nom: 'Ambre', c: '#ffa24d' }];
-export const SERVICES: { id: string; nom: string; icone: 'moto' | 'auto' | 'flamme' | 'garde' | 'film' }[] = [
-  { id: 'cortege', nom: 'Cortèges de prestige', icone: 'moto' }, { id: 'voitures', nom: 'Voitures de luxe', icone: 'auto' }, { id: 'effets', nom: 'Effets spéciaux', icone: 'flamme' }, { id: 'securite', nom: 'Sécurité & accueil VIP', icone: 'garde' }, { id: 'films', nom: 'Films de mariage', icone: 'film' },
-];
 export const INSTAGRAM = 'https://www.instagram.com/zeffelys';
 /** Auteurs des modèles de voitures (licence CC BY 4.0) : à garder affichés tant que ces voitures servent. */
 export const CREDITS = [

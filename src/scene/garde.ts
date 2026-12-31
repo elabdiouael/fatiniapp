@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import type { Moteur } from './moteur';
+import { ombre } from './autos';
+import { habits, modele, objet } from './modeles';
 import { C, commun, halo, image, matiere, or3, quad, serre, studio, versDt, type Etat, type Vue } from './outils';
 
 /** Carte « portrait » : la lumière du curseur sculpte le visage du garde, tirée du relief de la photo. */
@@ -16,17 +18,16 @@ export const garde = (_: Moteur): Vue => {
 /** Le cordon de l'accueil VIP : une vraie corde qui pend, se balance, et se décroche quand on s'approche. */
 export const cordon = (mo: Moteur): Vue => {
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 2, 0.1, 30); scene.environment = studio(mo.r); const N = 16, P = Array.from({ length: N }, () => new THREE.Vector3()), A = P.map(() => new THREE.Vector3());
-  const profil = [[0.24, 0], [0.24, 0.03], [0.2, 0.05], [0.06, 0.09], [0.035, 0.14], [0.03, 0.86], [0.055, 0.9], [0.055, 0.93], [0.03, 0.96], [0.07, 1.02], [0.085, 1.08], [0.06, 1.14], [0, 1.17]].map(([x, y]) => new THREE.Vector2(x, y));
-  const pieds = [-1.5, 1.5].map((x) => { const m = new THREE.Mesh(new THREE.LatheGeometry(profil, 40), or3({ roughness: 0.14 })); m.position.x = x; scene.add(m); const o = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.014, 8, 20), or3()); o.position.set(x - Math.sign(x) * 0.06, 0.915, 0); scene.add(o); return m; });
+  const m = modele('poteau'), pieds = [-1.5, 1.5].map((x) => { const g = new THREE.Group(); g.position.x = x; scene.add(g, ombre(0.8, 0.8, 0.6).translateX(x)); return g; });
   const tapis = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 5), matiere('void main(){ vec2 p=vU; float b=smoothstep(.02,.0,abs(abs(p.x-.5)-.44)); float t=fbm(p*vec2(60.,120.)); vec3 c=mix(vec3(.02,.07,.36),vec3(.05,.13,.52),t); c=mix(c,vec3(1.,.75,.36),b*.9); c*=.55+.65*exp(-pow((p.y-fract(uT*.16)*1.6+.3)*5.,2.))+.5*uH; gl_FragColor=vec4(c,smoothstep(0.,.12,p.y)*smoothstep(1.,.5,p.y)*uV); }', {}, { depthTest: true }, 'varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }')); tapis.rotation.x = -Math.PI / 2; tapis.position.z = -0.7; scene.add(tapis);
   const velours = new THREE.MeshPhysicalMaterial({ color: '#c02350', roughness: 0.62, sheen: 1, sheenColor: new THREE.Color(C.rose), sheenRoughness: 0.35, envMapIntensity: 0.7 }), corde = new THREE.Mesh(new THREE.BufferGeometry(), velours); corde.frustumCulled = false; scene.add(corde);
   const bout = [0, 1].map(() => { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.13, 18), or3()); scene.add(b); return b; }); const lum = new THREE.PointLight('#ffd9a0', 9, 9); lum.position.set(0, 2, 2); scene.add(lum, new THREE.AmbientLight('#6f8cff', 0.5));
   const reflet = halo(C.or, 2.4, 0.12); reflet.position.set(0, 0.4, -1); scene.add(reflet);
-  const crochet = new THREE.Vector3(1.44, 0.89, 0), fixe = new THREE.Vector3(-1.44, 0.89, 0), sol = new THREE.Vector3(-0.72, 0.09, 0.55), main = crochet.clone(), L = 3.35 / (N - 1), haut = new THREE.Vector3(0, 1, 0), d = new THREE.Vector3(); let ouvert = 0, coup = 0;
+  const crochet = new THREE.Vector3(1.42, 0.9, 0), fixe = new THREE.Vector3(-1.42, 0.9, 0), sol = new THREE.Vector3(-0.72, 0.09, 0.55), main = crochet.clone(), L = 3.35 / (N - 1), haut = new THREE.Vector3(0, 1, 0), d = new THREE.Vector3(); let ouvert = 0, coup = 0;
   P.forEach((q, i) => { q.lerpVectors(fixe, crochet, i / (N - 1)); A[i].copy(q); });
-  return { scene, cam, clic() { coup = 1; }, maj(e: Etat) {
+  return { scene, cam, attend: [m], clic() { coup = 1; }, monte() { const h = habits(); pieds.forEach((g) => g.add(objet(m, h).tout)); }, maj(e: Etat) {
     const loin = e.l / e.h < 1.35 ? 1.35 / (e.l / e.h) : 1; cam.position.set(e.x * 0.45, 1.25 + e.y * 0.2, 6.1 * loin); cam.lookAt(0, 0.56, 0); tapis.material.uniforms.uT.value = e.t; tapis.material.uniforms.uV.value = e.vu; tapis.material.uniforms.uH.value = e.hov; lum.position.x = e.x * 2.4;
-    pieds.forEach((q, i) => { q.scale.y = Math.max(0.01, serre((e.age - i * 0.15) / 0.6)); }); ouvert = versDt(ouvert, e.hov > 0.35 || e.age < 0.8 ? 1 : 0, 3.6, e.dt); coup = versDt(coup, 0, 3, e.dt);
+    pieds.forEach((q, i) => { q.scale.set(1.1, 1.1 * Math.max(0.01, serre((e.age - i * 0.15) / 0.6)), 1.1); q.rotation.y = e.x * 0.6 + e.t * 0.1; }); ouvert = versDt(ouvert, e.hov > 0.35 || e.age < 0.8 ? 1 : 0, 3.6, e.dt); coup = versDt(coup, 0, 3, e.dt);
     main.lerpVectors(crochet, sol, ouvert); main.z += Math.sin(ouvert * Math.PI) * 0.7; main.y += Math.sin(ouvert * Math.PI) * 0.16;
     for (let s = 0; s < 3; s++) {
       const h = Math.min(e.dt, 0.033) / 3;
