@@ -1,0 +1,45 @@
+Chrome Chrome/159.0.8154.58
+== pc 1440x900
+prêt en 1409 ms : !!window.atelier&&!!document.querySelector('.arr')
+js 1
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+prêt en 1627 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [3,0]
+js [3,0]
+image pc-packs
+js 1
+prêt en 19 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image pc-cortege
+js 1
+prêt en 20 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image pc-feu
+js 1
+prêt en 5 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+js [1,0]
+image pc-flammes
+js 1
+prêt en 12 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+js [1,0]
+image pc-voitures
+== tel 390x844
+prêt en 5140 ms : !!window.atelier&&!!document.querySelector('.arr')
+js 1
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+prêt en 890 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image tel-effets
+js 1
+prêt en 227 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image tel-packs
+js 1
+js [true,true]
+== vrai 1024x640
+js 1
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+image vrai-boucle
+js "000000100"
