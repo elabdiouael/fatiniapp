@@ -1,0 +1,49 @@
+Chrome Chrome/159.0.8154.58
+== pc 1440x900
+prêt en 980 ms : !!window.atelier&&!!document.querySelector('.arr')
+js 1
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+image pc-manif
+js 1
+prêt en 1782 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [3,0]
+js [3,0]
+image pc-packs
+js 1
+prêt en 11 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image pc-cortege
+js 1
+prêt en 33 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image pc-feu
+js 1
+prêt en 16 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+js [1,0]
+image pc-flammes
+js 1
+prêt en 9 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+js [1,0]
+image pc-etinc
+js 1
+prêt en 5 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+js [1,0]
+image pc-fumee
+js 1
+prêt en 276 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image pc-secu
+js 1
+image pc-duo1
+js 1
+image pc-duo2
+js 1
+js 1
+prêt en 232 ms : (()=>{const r=atelier.saute(.1);return r[0]>0&&r[1]===0})()
+js [1,0]
+image pc-date
+js 1
+image pc-pied
