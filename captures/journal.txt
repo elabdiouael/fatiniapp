@@ -1,0 +1,52 @@
+Chrome Chrome/159.0.8154.112
+== pc 1440x900
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+prêt en 6523 ms : document.querySelector('.arr')?.dataset.pret==='1'
+js [285,247654,0]
+image pc-repos
+image pc-nav0
+image pc-nav1
+image pc-nav2
+image pc-nav3
+image pc-nav4
+image pc-nav5
+js [285,247654,0]
+image pc-camera
+js [285,247654,0.52]
+js [285,247654,0.52]
+image pc-mi
+== suite 1440x900
+js 1
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+image suite-actif
+js "0 Voitures"
+js 1
+js "Films"
+js 1
+js []
+== sans 1280x720
+ERROR THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+WARNING Hero en image fixe Error: THREE.WebGLRenderer: Error creating WebGL context.
+    at new t4 (http://127.0.0.1:8123/:4394:23600)
+    at new e7 (http://127.0.0.1:8123/:4494:655)
+    at http://127.0.0.1:8123/:4494:10522
+    at t1 (http://127.0.0.1:8123/:24:93940)
+    at xv (http://127.0.0.1:8123/:24:117150)
+    at bv (http://127.0.0.1:8123/:24:116923)
+    at xv (http://127.0.0.1:8123/:24:118343)
+    at bv (http://127.0.0.1:8123/:24:116923)
+    at xv (http://127.0.0.1:8123/:24:118343)
+    at bv (http://127.0.0.1:8123/:24:116923)
+ERROR THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+ERROR Three.js indisponible Error: THREE.WebGLRenderer: Error creating WebGL context.
+    at new t4 (http://127.0.0.1:8123/:4394:23600)
+    at new l3 (http://127.0.0.1:8123/:4422:2857)
+    at http://127.0.0.1:8123/:4495:11036
+    at t1 (http://127.0.0.1:8123/:24:93940)
+    at xv (http://127.0.0.1:8123/:24:117150)
+    at bv (http://127.0.0.1:8123/:24:116923)
+    at xv (http://127.0.0.1:8123/:24:117196)
+    at b4 (http://127.0.0.1:8123/:24:135503)
+    at http://127.0.0.1:8123/:24:130316
+    at MessagePort.D (http://127.0.0.1:8123/:17:2662)
+image sans-haut
