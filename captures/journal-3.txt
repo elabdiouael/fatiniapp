@@ -1,4 +1,0 @@
-Chrome Chrome/159.0.8154.58
-== vrai 900x560
-WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
-image vrai-hero
