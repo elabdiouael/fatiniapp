@@ -1,0 +1,34 @@
+Chrome Chrome/159.0.8154.112
+== pc 1440x900
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+prêt en 7591 ms : document.querySelector('.arr')?.dataset.pret==='1'
+js [287,247662,0]
+image pc-repos
+js 1
+image pc-seul
+js 1
+js [287,247662,0]
+image pc-camera
+js [287,247662,0.52]
+js [287,247662,0.52]
+image pc-mi
+js [287,247662,0.98]
+js [287,247662,0.98]
+image pc-fin
+js [287,247662,1]
+js [287,247662,1]
+image pc-suite
+== tel 390x844
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+prêt en 6765 ms : document.querySelector('.arr')?.dataset.pret==='1'
+js [287,247662,0]
+image tel-repos
+js [287,247662,0.6]
+js [287,247662,0.6]
+image tel-mi
+== vrai 1280x720
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+image vrai-boucle
+js ["1","3d"]
+js 1
+image vrai-voitures
