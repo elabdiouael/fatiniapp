@@ -31,7 +31,7 @@ function coupe(o: THREE.Mesh, x0: number, avant: boolean) {
 }
 
 /** Réglages du sol qui ne servent pas partout, à zéro. */
-export const solVide = () => ({ uDisc: { value: -9 }, uAuto: { value: 0 }, uFeu: { value: 0 }, uA: { value: 0 }, uCar: { value: 0 }, uOm: { value: Array.from({ length: 10 }, () => new THREE.Vector4(0, 0, 0, -1)) }, uLa: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 0, 1)) }, uLc: { value: Array.from({ length: 6 }, () => new THREE.Vector3(1, 0.5, 0.2)) } });
+export const solVide = () => ({ uDisc: { value: -9 }, uAuto: { value: 0 }, uFeu: { value: 0 }, uA: { value: 0 }, uCar: { value: 0 }, uOm: { value: Array.from({ length: 10 }, () => new THREE.Vector4(0, 0, 0, -1)) }, uLa: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 0, 1)) }, uLc: { value: Array.from({ length: 6 }, () => new THREE.Vector3(1, 0.5, 0.2)) }, uRo: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, -99, 0)) } });
 const aire = (o: THREE.Mesh) => { const p = o.geometry.attributes.position, ix = o.geometry.index!, a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(); let s = 0; for (let i = 0; i < ix.count; i += 3) { a.fromBufferAttribute(p, ix.getX(i)).applyMatrix4(o.matrixWorld); b.fromBufferAttribute(p, ix.getX(i + 1)).applyMatrix4(o.matrixWorld).sub(a); c.fromBufferAttribute(p, ix.getX(i + 2)).applyMatrix4(o.matrixWorld).sub(a); s += b.cross(c).length() / 2; } return s; };
 
 export function habille(m: Modele, feux: THREE.Material[], teinte = ['#03050d', 0.35] as [string, number]) {
@@ -60,7 +60,7 @@ function escorte(m: Modele, feu: THREE.Material) {
 }
 
 export const SOL_V = 'varying vec3 vP; varying vec4 vQ; uniform mat4 uM; void main(){ vP=(modelMatrix*vec4(position,1.)).xyz; vQ=uM*vec4(vP,1.); gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }';
-export const SOL_F = /* glsl */ `varying vec3 vP; varying vec4 vQ; uniform sampler2D uG,uN; uniform float uLit[${ARC.n}],uZ[${ARC.n}],uA,uFeu,uJour,uT,uMip,uCar,uDisc,uAuto; uniform vec3 uC,uCl; uniform vec4 uOm[10],uLa[6]; uniform vec3 uLc[6];
+export const SOL_F = /* glsl */ `varying vec3 vP; varying vec4 vQ; uniform sampler2D uG,uN; uniform float uLit[${ARC.n}],uZ[${ARC.n}],uA,uFeu,uJour,uT,uMip,uCar,uDisc,uAuto; uniform vec3 uC,uCl; uniform vec4 uOm[10],uLa[6],uRo[6]; uniform vec3 uLc[6];
 ${CIEL}
 float br(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return texture2D(uN,(i+f+.5)/128.).x; }
 float fb(vec2 p){ return br(p)*.5+br(p*2.03+7.1)*.27+br(p*4.1+3.3)*.15+br(p*8.3+9.7)*.08; }
@@ -73,7 +73,7 @@ void main(){ vec2 p=vP.xz; vec3 v=normalize(vP-cameraPosition); float d=length(v
   /* laiton : deux filets et des graduations qui tournent avec la voiture */
   float an=atan(q.y,q.x); float lt=max(trait(R-uDisc,.011,fw),trait(R-uDisc+.21,.005,fw)); float gr=abs(fract(an*72./6.2831853)-.5)/72.*6.2831853*R; float maj=step(.5,trait(fract(an*12./6.2831853+.5)-.5,.05,.001)); lt=max(lt,trait(.5/72.*6.2831853*R-gr,.004+maj*.004,fw)*step(uDisc-mix(.105,.18,maj),R)*step(R,uDisc-.035)); lt*=smoothstep(36.,14.,d);
   /* reflet : la vraie image de la scène, étirée par le poli */
-  vec2 u=vQ.xy/vQ.w; vec2 w=vec2(br(p*5.+vec2(0.,uT*.0))-.5,br(p*5.+31.)-.5)*(.006+.012*rug)*(1.-disque*.75)*(1.-.4*mouille); u+=w; float et=rug*.075; vec3 s=vec3(0.); float k=0.;
+  vec2 u=vQ.xy/vQ.w; vec2 w=vec2(br(p*5.+vec2(0.,uT*.0))-.5,br(p*5.+31.)-.5)*(.006+.012*rug)*(1.-disque*.75)*(1.-.4*mouille); vec2 on=vec2(0.); float cr=0.; for(int i=0;i<6;i++){ vec2 f=p-uRo[i].xy; float r=length(f),a=uT-uRo[i].z; if(a<0.||a>3.) continue; float x=r-a*1.9; float o=sin(x*10.)*exp(-x*x*5.-a*1.35)*uRo[i].w; on+=f/max(r,.05)*o; cr+=max(o,0.); } u+=w+on*vec2(.030,.055); float et=rug*.075; vec3 s=vec3(0.); float k=0.;
   for(int i=0;i<9;i++){ float f=float(i)/8.; float o=(f*f-.12)*et; float m=uMip*rug*(1.4+3.*f); float z=1.2-f; s+=min(textureLod(uG,u-vec2((br(p*23.+float(i)*3.7)-.5)*et*.10,o),m).rgb,vec3(9.))*z; k+=z; } s/=k;
   float co=max(-v.y,0.),fr=.045+.955*pow(1.-co,5.); fr=mix(fr,fr*.72,rug); fr=min(fr*1.15,.92);
   /* lumière directe */
@@ -83,7 +83,7 @@ void main(){ vec2 p=vP.xz; vec3 v=normalize(vP-cameraPosition); float d=length(v
   vec2 bo=abs(q-vec2(0.,uCar))-vec2(.72,2.45); float som=length(max(bo,0.)); float ombre=mix(.08,1.,smoothstep(.0,.95,som)); ombre=mix(1.,ombre,uAuto);
   for(int i=0;i<10;i++){ vec4 o=uOm[i]; if(o.w<-.5) continue; float c2=cos(o.z),s2=sin(o.z); vec2 f=p-o.xy; f=mat2(c2,s2,-s2,c2)*f; vec2 b2=abs(f)-vec2(.16,.95); ombre*=mix(.16,1.,smoothstep(.0,.42,length(max(b2,0.)))); float l2=max(f.y-1.05,0.); e+=vec3(1.,.90,.74)*exp(-pow(f.x/(.14+l2*.22),2.))*smoothstep(.0,.7,l2)*o.w*.42/(.6+l2*l2*.09); }
   for(int i=0;i<6;i++){ vec2 f=p-uLa[i].xy; e+=uLc[i]*uLa[i].z/(1.+dot(f,f)*uLa[i].w); } e*=ombre;
-  vec3 base=mix(vec3(.030,.036,.062),vec3(.062,.066,.092),veine)*ton; vec3 c=base*(e*1.25+vec3(.05,.10,.30)*ombre*.55); c=mix(c,vec3(.55,.33,.13)*(e*.8+.10)+vec3(.02,.012,.004),lt*.85); c*=1.-joint*.75;
+  e+=vec3(1.,.74,.42)*cr*.5; vec3 base=mix(vec3(.030,.036,.062),vec3(.062,.066,.092),veine)*ton; vec3 c=base*(e*1.25+vec3(.05,.10,.30)*ombre*.55); c=mix(c,vec3(.55,.33,.13)*(e*.8+.10)+vec3(.02,.012,.004),lt*.85); c*=1.-joint*.75;
   c+=s*mix(vec3(1.),vec3(1.,.72,.40),lt)*mix(fr,.8,lt*.8)*(1.-joint*.65); gl_FragColor=vec4(brume(c,v,d),1.); }`;
 
 export class Arrivee {

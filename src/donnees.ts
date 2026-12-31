@@ -13,7 +13,7 @@ export const PACKS: Pack[] = [
 export type Famille = 'motos' | 'voitures' | 'effets' | 'securite' | 'film';
 export interface Article { id: string; famille: Famille; nom: string; prix: number; unite?: string; max?: number; detail: string; auto?: string; exemple?: boolean }
 export const ARTICLES: Article[] = [
-  { id: 'moto', famille: 'motos', nom: 'Moto d’escorte', prix: 600, unite: 'moto', max: 10, detail: 'Pilote en costume et casque noirs, phares allumés du départ à l’arrivée.', exemple: true },
+  { id: 'moto', famille: 'motos', nom: 'Moto d’escorte', prix: 600, unite: 'moto', max: 10, detail: 'Chaque moto vient avec son pilote, en costume et casque noirs. Choisissez l’allure et le nombre, le cortège suit.', exemple: true },
   { id: 'maybach', famille: 'voitures', nom: 'Mercedes-Maybach', prix: 4500, detail: 'Avec chauffeur, nœud et fleurs sur le capot.', auto: 'maybach', exemple: true },
   { id: 'phantom', famille: 'voitures', nom: 'Rolls-Royce Phantom', prix: 9000, detail: 'Avec chauffeur, pour la sortie de la mariée.', auto: 'phantom', exemple: true },
   { id: 'range', famille: 'voitures', nom: 'Range Rover Sport', prix: 2800, detail: 'Pour la famille ou les témoins.', auto: 'range', exemple: true },

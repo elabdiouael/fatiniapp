@@ -1,0 +1,33 @@
+import * as THREE from 'three';
+import { habille } from './arrivee';
+import { salle, type Atelier, type Etat, type Vue } from './atelier';
+import { gemmes, habits, modele, objet } from './modeles';
+import { mele, serre, versDt } from './outils';
+import { blanc, doux, phare, portrait } from './rubriques';
+
+/** Le drone photographe : il file d'un point de vue à l'autre autour de la voiture, vise, déclenche. Chaque photo est vraiment prise de sa place, puis tirée sur papier dans la page. */
+const POSES: [number, number, number, number, number][] = [[0.95, 5.0, 1.5, 34, 0.1], [-0.55, 4.6, 2.35, 38, -0.3], [1.35, 4.4, 2.3, 38, 0], [-1.2, 5.0, 1.4, 34, 0.14], [0.45, 4.4, 2.6, 40, 0.34], [2.5, 4.8, 2.9, 40, -0.2]]; // angle, distance, hauteur, focale, bascule
+const VOL = 2.5, CYCLE = 4.6;
+export function tournage(a: Atelier): Vue {
+  const s = salle(a, [-4.1, -8.8, -13.5, -18.2, -22.9]), md = modele('drone'), mv = modele('auto-sl300'), g = new THREE.Group(), hel: THREE.Object3D[] = [], feu = Object.assign(phare(), { transparent: true, opacity: 0.7 }), voit = new THREE.Group(); s.scene.add(g, voit); voit.rotation.y = -0.5;
+  const oeil = new THREE.PerspectiveCamera(36, 1.5, 0.05, 140), trait = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: '#ffd48a', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); trait.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(16 * 3), 3)); trait.frustumCulled = false; trait.renderOrder = 9; s.scene.add(trait);
+  const eclair = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uF: { value: 0 }, uS: { value: 0.1 } }, vertexShader: 'varying vec2 vU; uniform float uS; void main(){ vU=uv*2.-1.; gl_Position=projectionMatrix*(modelViewMatrix*vec4(0.,0.,0.,1.)+vec4(position.xy*uS,0.,0.)); }', fragmentShader: 'varying vec2 vU; uniform float uF; void main(){ float d=length(vU); float r=exp(-d*d*16.)*3.+exp(-abs(vU.y)*34.)*pow(max(1.-abs(vU.x),0.),3.)*1.6+pow(max(1.-d,0.),3.)*.5; gl_FragColor=vec4(vec3(1.,.95,.86)*r*uF,1.); }' })); eclair.renderOrder = 10; s.scene.add(eclair);
+  let i = 0, tp = 0, av = POSES[5], ap = POSES[0], tire = false, ecl = 0, ang = av[0], ray = 9, haut = 5, vx = 0; const pos = new THREE.Vector3(), dir = new THREE.Vector3(), v = new THREE.Vector3(), coin = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+  const suite = (vers?: [number, number, number, number, number]) => { av = [ang, ray, haut, ap[3], 0]; i++; ap = vers ?? POSES[i % POSES.length]; let d = ap[0] - av[0]; d -= Math.round(d / (2 * Math.PI)) * 2 * Math.PI; if (Math.abs(d) < 0.9 && !vers) d += d < 0 ? -2 * Math.PI : 2 * Math.PI; ap = [av[0] + d, ap[1], ap[2], ap[3], ap[4]]; tp = 0; tire = false; };
+  const vue: Vue = { ...s, attend: [md, mv], cache: [g, trait, eclair], photo: null, monte() {
+    const { tout, n } = objet(md, { ...habits({ N: new THREE.MeshStandardMaterial({ color: '#c9c2b4', metalness: 0.9, roughness: 0.3, envMapIntensity: 1.6 }), P: new THREE.MeshPhysicalMaterial({ color: '#f1e6cf', metalness: 0.1, roughness: 0.3, clearcoat: 1, envMapIntensity: 1.5 }) }), ...gemmes() }), b = new THREE.Box3().setFromObject(tout), l = b.max.x - b.min.x, c = b.getCenter(new THREE.Vector3()); tout.position.sub(c); const e = new THREE.Group(); e.add(tout); e.scale.setScalar(2.2 / l); g.add(e);
+    for (const k in n) if (k.startsWith('helice')) { const h = n[k], q = new THREE.Box3().setFromObject(h).getCenter(new THREE.Vector3()).divideScalar(2.2 / l).add(c); const pv = new THREE.Group(); pv.position.copy(q); for (const m of [...h.children]) { m.matrix.premultiply(new THREE.Matrix4().makeTranslation(-q.x, -q.y, -q.z)); pv.add(m); } h.add(pv); hel.push(pv); }
+    voit.add(habille(mv, [feu, new THREE.MeshBasicMaterial({ color: '#700' })], ['#b4935a', 0.8]).tout); },
+    clic(e) { if (tp > 0.4) suite([e.x * 1.5, mele(4.2, 6, Math.abs(e.x)), mele(0.4, 5.4, serre((e.y + 1) / 2)), 38, e.x * -0.3]); },
+    maj(e: Etat) {
+      const p = portrait(e), k = doux((e.age - 0.3) / 1.6); if (e.age > 0.5) tp += e.dt * (1 + 0.35 * e.hov); if (tp > CYCLE) suite(); const u = doux(tp / VOL), pa = ang; ang = mele(av[0], ap[0], u); ray = mele(av[1], ap[1], u) + Math.sin(u * Math.PI) * 1.1; haut = mele(av[2], ap[2], u) + Math.sin(u * Math.PI) * 0.2; vx = versDt(vx, serre((ang - pa) / Math.max(e.dt, 0.001) * 0.24, -0.9, 0.9), 6, e.dt);
+      const vise = doux((tp - VOL + 0.5) / 0.6) * (tp < VOL + 0.72 ? 1 : 0); pos.set(Math.sin(ang) * ray, haut + Math.sin(e.t * 2.2) * 0.05, Math.cos(ang) * ray); g.position.copy(pos).multiplyScalar(1); g.position.y += (1 - k) * 5; dir.set(0, 0.62, 0).sub(pos).normalize(); g.rotation.order = 'YXZ'; const tonneau = i % 2 ? doux((tp - 0.35) / 1.3) * Math.PI * 2 * Math.sign(ap[0] - av[0]) : 0; g.rotation.set(-Math.asin(dir.y) * 0.45, Math.atan2(dir.x, dir.z), -vx - tonneau); hel.forEach((m, j) => { m.rotation.y = e.t * (j % 2 ? 41 : -43); });
+      oeil.fov = ap[3]; oeil.position.copy(pos); oeil.up.set(Math.sin(ap[4]), Math.cos(ap[4]), 0); oeil.lookAt(0, 0.62, 0); oeil.updateMatrixWorld();
+      // le cadre visé : quatre rayons et le rectangle de la photo, posé sur la voiture
+      const d = Math.max(1.2, pos.length() - 1.9), hh = Math.tan(oeil.fov * Math.PI / 360) * d, t = trait.geometry.attributes.position as THREE.BufferAttribute, c = coin.map(([x, y]) => v.set(x * hh * 1.5, y * hh, -d).multiplyScalar(1 + (1 - vise) * 0.25).applyMatrix4(oeil.matrixWorld).clone()); c.forEach((q, j) => { const n = c[(j + 1) % 4]; t.setXYZ(j * 4, pos.x, pos.y, pos.z); t.setXYZ(j * 4 + 1, q.x, q.y, q.z); t.setXYZ(j * 4 + 2, q.x, q.y, q.z); t.setXYZ(j * 4 + 3, n.x, n.y, n.z); }); t.needsUpdate = true; (trait.material as THREE.LineBasicMaterial).opacity = vise * 0.8; trait.visible = vise > 0.01;
+      ecl *= Math.exp(-e.dt * 6.5); if (!tire && tp > VOL + 0.42 && e.age > 1.2) { tire = true; ecl = 1; vue.photo = oeil; } eclair.position.copy(pos).addScaledVector(dir, 0.35); eclair.material.uniforms.uF.value = 0.5 * k + ecl; eclair.material.uniforms.uS.value = 0.075 + 0.78 * ecl;
+      blanc(feu, doux((e.age - 0.8) / 0.6) * 1.8); s.solU.uAuto.value = 1; s.solU.uA.value = voit.rotation.y; s.solU.uFeu.value = 0.8 * k; s.la[0].set(pos.x, pos.z, ecl * 5 + 0.25 * k, 0.25); s.lc[0].set(1, 0.93, 0.82); s.allume(e, (j) => (j ? 0.6 : 0.9) + ecl * 0.7); s.scene.environmentIntensity *= 1.15 + ecl * 1.6;
+      s.cam.fov = mele(37, 50, p); s.cam.position.set(e.x * 1.4 + mele(-1.6, 0, p), 1.75 + e.y * 0.45, mele(11, 13.2, p)); s.cam.lookAt(e.x * 0.2, mele(1.9, 2.2, p), -1); s.decal[1] = mele(-0.12, 0, p);
+    } };
+  return vue;
+}

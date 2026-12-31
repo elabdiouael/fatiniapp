@@ -25,3 +25,6 @@
   html[data-menu] { overflow: hidden; }
 }
 .ent-m b, .ent-c b, .ent-m em, .ent-p li a { font-optical-sizing: none; font-variation-settings: 'opsz' 20; }
+
+/* un voile sous la barre fermée : ce qui passe derrière s'éteint avant de la toucher */
+.ent::before { content: ''; position: fixed; inset: 0 0 auto; height: 176px; z-index: -1; pointer-events: none; background: linear-gradient(#04081af7 46%, #04081ab8 68%, #04081a00); opacity: 0; transition: opacity .5s; } .ent[data-pose]::before { opacity: 1; } @media (max-width: 1099px) { .ent::before { height: 128px; } }

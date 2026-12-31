@@ -28,7 +28,7 @@ export function Entete() {
     addEventListener('keydown', touche); large.addEventListener('change', ferme); return () => { removeEventListener('keydown', touche); large.removeEventListener('change', ferme); };
   }, [ouvert]);
   const date = n ? `Ma date, ${n} choix` : 'Vérifier ma date';
-  return <header className="ent" ref={tete} data-ouvert={ouvert || undefined}>
+  return <header className="ent" ref={tete} data-ouvert={ouvert || undefined} data-pose={(pose && !ouvert) || undefined}>
     <svg className="bab" aria-hidden>
       <defs><linearGradient id="bab-laque" x2="0" y2="1"><stop stopColor="#101d4c" /><stop offset=".55" stopColor="#081030" /><stop offset="1" stopColor="#050920" /></linearGradient>
         <radialGradient id="bab-or" gradientUnits="userSpaceOnUse" r="420"><stop stopColor="#fff4d8" /><stop offset=".22" stopColor="#e6bd70" /><stop offset="1" stopColor="#d9ab5b" stopOpacity=".34" /></radialGradient>

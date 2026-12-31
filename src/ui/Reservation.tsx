@@ -3,7 +3,8 @@ import { dh } from '../donnees';
 import { eclairee, lignes, nomPhase, phase, total, useZeffa } from '../magasin';
 import { lune } from '../scene/rubriques';
 import { Couronne } from './Entete';
-import { Scene, suit, Titre } from './pieces';
+import { Titre } from './lettres';
+import { Scene, suit } from './pieces';
 
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const enClair = (s: string, o: Intl.DateTimeFormatOptions = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) => { const [a, m, j] = s.split('-').map(Number); return new Date(a, m - 1, j).toLocaleDateString('fr-FR', o); };

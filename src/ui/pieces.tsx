@@ -11,8 +11,6 @@ export function Scene({ fab, className = '', regle, label, parent, children }: {
   useEffect(() => { h.current?.regle(JSON.parse(cle)); }, [cle]);
   return <div ref={el} className={`sc ${className}`} role="img" aria-label={label}><canvas ref={toile} aria-hidden />{children}</div>;
 }
-/** Un titre en deux lignes, la seconde en italique d'or comme dans les publications de la marque. Il se lève une fois, puis ne bouge plus. */
-export const Titre = ({ l1, l2 }: { l1: string; l2: string }) => <h2 className="titre" data-a><span><b>{l1}</b></span> <span><i>{l2}</i></span></h2>;
 export const Prix = ({ n, exemple, unite }: { n: number; exemple?: boolean; unite?: string }) => <p className="prix"><b key={n}>{dh(n)}</b>{exemple && <sup title="Prix d’exemple">*</sup>}{unite && <small> par {unite}</small>}</p>;
 export function Compteur({ n, max, quoi, met }: { n: number; max: number; quoi: string; met: (n: number) => void }) {
   const b = (d: number, t: string) => <button type="button" onClick={() => met(Math.min(max, Math.max(0, n + d)))} disabled={n + d < 0 || n + d > max} aria-label={`${t} : ${quoi}`}><svg viewBox="0 0 24 24" aria-hidden><path d={d > 0 ? 'M5 12h14M12 5v14' : 'M5 12h14'} /></svg></button>;
