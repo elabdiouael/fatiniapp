@@ -1,0 +1,16 @@
+Chrome Chrome/159.0.8154.112
+== b 1880x950
+prêt en 1902 ms : !!window.atelier&&!!window.or&&!!document.querySelector('.chap')
+js 1
+WARNING THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+prêt en 3568 ms : (()=>{const r=atelier.saute(.1);return r[1]===0&&r[2]===0})()
+js ["cortege",0,0,1,0.4,1,4346]
+image b-p-cort
+js 1
+prêt en 23 ms : (()=>{const r=atelier.saute(.1);return r[1]===0&&r[2]===0})()
+js ["cortege",0,0,1,1,7,5]
+image b-cortege
+js 1
+prêt en 3714 ms : (()=>{const r=atelier.saute(.1);return r[1]===0&&r[2]===0})()
+js ["haut",0,0,1,0,13,2056]
+image b-packs
