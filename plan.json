@@ -1,0 +1,1 @@
+[{"nom":"v2","l":1440,"h":900,"gestes":[{"attend":14000},{"image":"repos","q":70},{"survole":".b-nav a","i":2},{"attend":3500},{"image":"voitures","zone":[0,0,1440,260]},{"survole":".b-nav a","i":4},{"attend":3500},{"image":"securite","zone":[0,0,1440,260]},{"js":"scrollTo(0,1700),1"},{"attend":5000},{"image":"defile","zone":[0,0,1440,260]}]}]

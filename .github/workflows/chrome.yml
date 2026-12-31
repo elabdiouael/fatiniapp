@@ -1,0 +1,14 @@
+name: Essai Chrome
+on: { push: { branches: [essai-chrome] } }
+permissions: { contents: write }
+jobs:
+  images:
+    if: "!startsWith(github.event.head_commit.message, 'images')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: node chrome.mjs
+      - run: |
+          git config user.name essai && git config user.email essai@users.noreply.github.com
+          git add -f captures && git commit -m "images ${GITHUB_SHA::7}" && git push
