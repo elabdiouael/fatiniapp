@@ -27,7 +27,7 @@ for (const s of plan) {
   for (const g of s.gestes) {
     try {
       if (g.attend) await dort(g.attend);
-      if (g.jusqua) { const t0 = Date.now(); while (!(await js(g.jusqua)) && Date.now() - t0 < (g.max ?? 60000)) await dort(400); log(`prêt en ${Date.now() - t0} ms : ${g.jusqua}`); }
+      if (g.jusqua) { const t0 = Date.now(); while ((await js(g.jusqua)) !== true && Date.now() - t0 < (g.max ?? 60000)) await dort(400); log(`prêt en ${Date.now() - t0} ms : ${g.jusqua}`); }
       if (g.souris) await dit('Input.dispatchMouseEvent', { type: 'mouseMoved', x: g.souris[0], y: g.souris[1] });
       if (g.survole) { const p = await js(`(()=>{const e=document.querySelectorAll(${JSON.stringify(g.survole)})[${g.i ?? 0}];if(!e)return null;const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()`); if (p) await dit('Input.dispatchMouseEvent', { type: 'mouseMoved', x: p[0], y: p[1] }); else log('absent', g.survole); }
       if (g.clique) { const p = await js(`(()=>{const e=document.querySelectorAll(${JSON.stringify(g.clique)})[${g.i ?? 0}];if(!e)return null;const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()`); if (!p) log('absent', g.clique); else for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await dit('Input.dispatchMouseEvent', { type, x: p[0], y: p[1], button: type === 'mouseMoved' ? 'none' : 'left', clickCount: type === 'mouseMoved' ? 0 : 1 }); }
